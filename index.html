@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MCN: Cystitis (UTI in Pregnancy) – Adele Pillitteri</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <style>
+        .transition-all { transition: all 0.3s ease; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #1d4ed8; border-radius: 8px; }
+        .recall-mode .reveal-text {
+            background-color: #cbd5e1;
+            color: transparent;
+            border-radius: 0.375rem;
+            padding: 0 0.25rem;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+            box-shadow: inset 0 0 0 1px #94a3b8;
+        }
+        .recall-mode .reveal-text:hover,
+        .recall-mode .reveal-text.revealed {
+            background-color: #fde047;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        .content-section { animation: fade 0.3s ease; }
+        @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .locked-section { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
+        .quiz-feedback-correct { background-color: #dcfce7; border-left: 4px solid #22c55e; }
+        .quiz-feedback-wrong { background-color: #fee2e2; border-left: 4px solid #ef4444; }
+        .nav-btn.active { background-color: #dbeafe; color: #1e3a8a; border-right: 4px solid #2563eb; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: { uti: { light: '#dbeafe', DEFAULT: '#2563eb', dark: '#1e3a8a' } } } }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 h-screen flex flex-col md:flex-row font-sans text-slate-800 overflow-hidden">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-uti-dark text-white p-4 flex justify-between items-center shadow-md z-30 shrink-0">
+        <button onclick="toggleMobileMenu()" class="text-white focus:outline-none z-40"><i class="fa-solid fa-bars text-2xl"></i></button>
+        <h1 class="font-bold text-lg absolute left-1/2 transform -translate-x-1/2 pointer-events-none"><i class="fa-solid fa-bladder mr-2"></i> Cystitis</h1>
+        <div class="w-8"></div>
+    </div>
+
+    <!-- Sidebar -->
+    <nav id="sidebar" class="hidden md:flex flex-col w-full md:w-80 bg-white shadow-2xl h-full absolute md:relative z-30 transition-all duration-300 shrink-0 border-r border-slate-200 overflow-y-auto">
+        <div class="p-6 bg-gradient-to-br from-uti-dark to-uti text-white hidden md:block shrink-0">
+            <h1 class="font-black text-2xl tracking-wide"><i class="fa-solid fa-bladder text-uti-light mr-2"></i> Cystitis</h1>
+            <p class="text-sm text-slate-300 mt-1">Adele Pillitteri · Maternal‑Child Nursing</p>
+        </div>
+        <div class="flex-1 py-4">
+            <ul class="space-y-1 text-sm font-medium">
+                <li><button onclick="showSection('home')" id="btn-home" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors"><i class="fa-solid fa-house w-6 nav-icon"></i><i class="fa-solid fa-lock w-6 hidden text-slate-400"></i> Home / Start</button></li>
+                <li><button onclick="showSection('overview')" id="btn-overview" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-book-open w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 1. Definition & Significance</button></li>
+                <li><button onclick="showSection('risk')" id="btn-risk" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-chart-line w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 2. Risk Factors & Pathophysiology</button></li>
+                <li><button onclick="showSection('clinical')" id="btn-clinical" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-stethoscope w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 3. Clinical Manifestations & Diagnosis</button></li>
+                <li><button onclick="showSection('management')" id="btn-management" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-hand-holding-medical w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 4. Treatment & Management</button></li>
+                <li><button onclick="showSection('complications')" id="btn-complications" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-exclamation-triangle w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 5. Maternal & Fetal Complications</button></li>
+                <li><button onclick="showSection('nursing')" id="btn-nursing" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-user-nurse w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 6. Nursing Role & Prevention</button></li>
+                <li><button onclick="showSection('mnemonics')" id="btn-mnemonics" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors locked-section"><i class="fa-solid fa-brain w-6 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> 7. Mnemonic Appendix</button></li>
+                <li><button onclick="showSection('final_quiz_sec')" id="btn-final_quiz_sec" class="nav-btn w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors border-t border-slate-200 mt-2 locked-section"><i class="fa-solid fa-graduation-cap w-6 text-amber-500 nav-icon hidden"></i><i class="fa-solid fa-lock w-6 text-slate-400"></i> Final 50‑Item Exam</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 h-full overflow-y-auto bg-slate-100 relative w-full">
+        <div class="fixed top-16 md:top-4 right-4 md:right-8 z-40 flex items-center bg-white/90 backdrop-blur px-4 py-3 rounded-full shadow-lg border border-slate-200 cursor-pointer hover:bg-slate-50" onclick="toggleRecallMode()">
+            <span class="mr-3 text-sm font-bold text-slate-700 hidden md:inline"><i class="fa-solid fa-brain text-uti mr-1"></i> Active Recall</span>
+            <span class="mr-3 text-sm font-bold text-slate-700 md:hidden"><i class="fa-solid fa-brain text-uti"></i></span>
+            <button id="recall-toggle" class="w-12 h-6 bg-slate-300 rounded-full relative transition-colors duration-300 focus:outline-none shadow-inner pointer-events-none">
+                <div id="recall-knob" class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 transition-transform duration-300 shadow"></div>
+            </button>
+        </div>
+
+        <div class="p-4 md:p-8 max-w-6xl mx-auto pb-32">
+            <!-- HOME -->
+            <section id="home" class="content-section flex flex-col items-center justify-center min-h-[80vh] text-center block">
+                <div class="bg-gradient-to-br from-slate-800 to-uti-dark text-white rounded-3xl shadow-2xl p-10 md:p-16 w-full relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-10 -mr-10 text-white opacity-5"><i class="fa-solid fa-bladder text-[20rem]"></i></div>
+                    <div class="relative z-10">
+                        <div class="bg-white/10 backdrop-blur-sm inline-block p-4 rounded-full text-uti-light mb-6"><i class="fa-solid fa-droplet text-5xl"></i></div>
+                        <h3 class="text-xl font-bold text-slate-300 mb-2 uppercase">Maternal‑Child Nursing · Adele Pillitteri</h3>
+                        <h1 class="text-4xl md:text-6xl font-black leading-tight drop-shadow-md">Cystitis (UTI) in Pregnancy</h1>
+                        <p class="text-lg max-w-2xl mx-auto mt-6 text-slate-200">Acute inflammation of the urinary bladder during pregnancy. Master etiology, risk factors, diagnosis, treatment, and prevention to avoid pyelonephritis and preterm birth.</p>
+                        <button onclick="unlockFirstSection()" class="mt-10 bg-slate-600 hover:bg-slate-500 text-white font-black py-4 px-12 rounded-full shadow-xl transition-transform hover:scale-105 text-lg flex items-center mx-auto">Begin Module <i class="fa-solid fa-arrow-right ml-3"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 1: Definition & Significance -->
+            <section id="overview" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-uti pb-3"><i class="fa-solid fa-book-open text-uti mr-4"></i> Definition & Significance</h2>
+                    <div class="bg-uti-light/20 border-l-4 border-uti p-4 rounded-r mb-6">Cystitis is inflammation of the urinary bladder, usually caused by bacterial infection. In pregnancy, it is a common complication that can lead to serious maternal and fetal consequences if untreated.</div>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Incidence:</strong> Asymptomatic bacteriuria occurs in 2–10% of pregnancies; about 30% of these progress to symptomatic cystitis or pyelonephritis.</li>
+                        <li><strong>Clinical significance:</strong> Increases risk of preterm labor, low birth weight, pyelonephritis (which can cause sepsis, respiratory distress, and preterm birth).</li>
+                        <li><strong>Screening:</strong> Universal urinalysis and urine culture recommended at first prenatal visit to detect asymptomatic bacteriuria.</li>
+                    </ul>
+                    <button onclick="openQuiz('overview')" class="mt-8 w-full bg-uti text-white font-black py-4 rounded-xl shadow-md hover:bg-uti-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 2: Risk Factors & Pathophysiology -->
+            <section id="risk" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-uti pb-3"><i class="fa-solid fa-chart-line text-uti mr-4"></i> Risk Factors & Pathophysiology</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-uti">👩 Risk Factors</strong><br>• Previous history of UTI<br>• Multiple gestation<br>• Diabetes mellitus<br>• Sickle cell trait<br>• Low socioeconomic status<br>• Poor hygiene<br>• Sexual activity during pregnancy<br>• Anatomic abnormalities (vesicoureteral reflux)</div>
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-uti">🔬 Pathophysiology</strong><br>• Hormonal changes (progesterone → smooth muscle relaxation) → urinary stasis.<br>• Mechanical compression of ureters by gravid uterus (especially right side) → hydronephrosis and stasis.<br>• Increased urine glucose content → bacterial growth.<br>• Most common pathogen: <span class="reveal-text">E. coli</span> (80–90%), also Klebsiella, Proteus, Enterococcus, Group B Streptococcus.</div>
+                    </div>
+                    <button onclick="openQuiz('risk')" class="mt-8 w-full bg-uti text-white font-black py-4 rounded-xl shadow-md hover:bg-uti-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 3: Clinical Manifestations & Diagnosis -->
+            <section id="clinical" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-uti pb-3"><i class="fa-solid fa-stethoscope text-uti mr-4"></i> Clinical Manifestations & Diagnosis</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Symptoms:</strong> <span class="reveal-text">Dysuria (burning with urination), frequency, urgency, suprapubic pain, hematuria, foul-smelling urine</span>. No systemic symptoms (fever, chills, flank pain suggest pyelonephritis).</li>
+                        <li><strong>Asymptomatic bacteriuria:</strong> Positive urine culture without symptoms. Must be treated in pregnancy.</li>
+                        <li><strong>Diagnosis:</strong> Urinalysis (positive leukocyte esterase, nitrites, pyuria, hematuria). <span class="reveal-text">Urine culture with colony count ≥100,000 CFU/mL (or ≥10⁵ CFU/mL) confirms diagnosis.</span></li>
+                        <li><strong>Differential:</strong> Vaginitis, urethral syndrome (sterile pyuria), bladder irritability from pregnancy, kidney stones.</li>
+                    </ul>
+                    <button onclick="openQuiz('clinical')" class="mt-8 w-full bg-uti text-white font-black py-4 rounded-xl shadow-md hover:bg-uti-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 4: Treatment & Management -->
+            <section id="management" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-uti pb-3"><i class="fa-solid fa-hand-holding-medical text-uti mr-4"></i> Treatment & Management</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Antibiotics (pregnancy‑safe):</strong> <span class="reveal-text">Nitrofurantoin (avoid near term due to neonatal hemolysis), amoxicillin, cephalexin, fosfomycin</span>. Avoid sulfonamides in third trimester (kernicterus risk) and tetracyclines. Duration: 3–7 days (typically 5–7 days).</li>
+                        <li><strong>Supportive measures:</strong> Increased fluid intake (2–3 L/day), voiding frequently, avoid bladder irritants (caffeine, spicy foods).</li>
+                        <li><strong>Follow‑up:</strong> Repeat urine culture 1–2 weeks after treatment to confirm eradication. Monthly surveillance for recurrent infections.</li>
+                        <li><strong>Suppression:</strong> For recurrent cystitis (>2 episodes), consider daily prophylactic antibiotics (nitrofurantoin or cephalexin) after treatment of acute episode.</li>
+                    </ul>
+                    <button onclick="openQuiz('management')" class="mt-8 w-full bg-uti text-white font-black py-4 rounded-xl shadow-md hover:bg-uti-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 5: Maternal & Fetal Complications -->
+            <section id="complications" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-uti pb-3"><i class="fa-solid fa-exclamation-triangle text-uti mr-4"></i> Maternal & Fetal Complications</h2>
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-uti">👩 Maternal</strong><br>• Pyelonephritis (ascending infection) – can lead to sepsis, shock, acute respiratory distress syndrome, renal abscess.<br>• Anemia (chronic infection)<br>• Postpartum endometritis (increased risk if UTI during labor)</div>
+                        <div class="bg-slate-50 p-4 rounded-xl"><strong class="text-uti">👶 Fetal/Neonatal</strong><br>• Preterm labor and preterm birth<br>• Low birth weight<br>• Increased perinatal mortality<br>• Neonatal sepsis (if maternal pyelonephritis with bacteremia)</div>
+                    </div>
+                    <div class="bg-red-50 p-2 rounded-lg mt-2 text-sm">⚠️ <strong>Key point:</strong> Asymptomatic bacteriuria in pregnancy must be treated – without treatment, up to 30% progress to pyelonephritis.</div>
+                    <button onclick="openQuiz('complications')" class="mt-8 w-full bg-uti text-white font-black py-4 rounded-xl shadow-md hover:bg-uti-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 6: Nursing Role & Prevention -->
+            <section id="nursing" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-uti pb-3"><i class="fa-solid fa-user-nurse text-uti mr-4"></i> Nursing Role & Prevention</h2>
+                    <ul class="list-disc pl-6 space-y-2">
+                        <li><strong>Screening:</strong> Obtain clean‑catch urine specimen for urinalysis and culture at first prenatal visit. Repeat if symptoms develop.</li>
+                        <li><strong>Patient education:</strong> Drink plenty of water, void before and after intercourse, wipe front to back, avoid bubble baths, wear cotton underwear.</li>
+                        <li><strong>Medication teaching:</strong> Complete full course of antibiotics even if symptoms resolve; report side effects (e.g., nitrofurantoin may cause nausea – take with food).</li>
+                        <li><strong>Monitoring:</strong> Assess for signs of pyelonephritis (fever, chills, flank pain, nausea/vomiting) – refer immediately.</li>
+                        <li><strong>Post‑treatment:</strong> Ensure repeat urine culture is done. For recurrent UTIs, discuss prophylactic antibiotics.</li>
+                    </ul>
+                    <button onclick="openQuiz('nursing')" class="mt-8 w-full bg-uti text-white font-black py-4 rounded-xl shadow-md hover:bg-uti-dark transition-colors text-lg"><i class="fa-solid fa-list-check mr-3"></i> Take 10-Item Quiz (Unlocks next section)</button>
+                </div>
+            </section>
+
+            <!-- Section 7: Mnemonics -->
+            <section id="mnemonics" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                    <h2 class="text-3xl font-black text-slate-800 mb-6 border-b-2 border-uti pb-3"><i class="fa-solid fa-brain text-uti mr-4"></i> Mnemonic Appendix</h2>
+                    <div class="overflow-x-auto rounded-xl border">
+                        <table class="w-full text-left text-sm md:text-base"><thead class="bg-uti-dark text-white"></td><th class="p-3">Topic</th><th class="p-3">Mnemonic</th><th class="p-3">Meaning</th></tr></thead>
+                        <tbody><tr><td class="p-3 font-semibold">Most common organism</span></td><td class="font-black">E. coli</span></td><td class="reveal-text">Escherichia coli (80–90%)</span></td>
+                        <tr class="bg-slate-50"><td class="p-3 font-semibold">Symptoms of cystitis</span></td><td class="font-black">D F U H</span><td><td class="reveal-text">Dysuria, Frequency, Urgency, Hematuria</span></td>
+                        <tr><td class="p-3 font-semibold">Pregnancy‑safe antibiotics</span></td><td class="font-black">N A C F</span></td><td class="reveal-text">Nitrofurantoin, Amoxicillin, Cephalexin, Fosfomycin</span></td>
+                        <tr class="bg-slate-50"><td class="p-3 font-semibold">Risk factors</span><table><td class="font-black">P D M S</span><td><td class="reveal-text">Previous UTI, Diabetes, Multiple gestation, Sexual activity</span></td>
+                        <tr><td class="p-3 font-semibold">Complications if untreated</span></td><td class="font-black">P P L</span></td><td class="reveal-text">Pyelonephritis, Preterm labor, Low birth weight</span></td>
+                        </tbody>
+                    </table>
+                    <button onclick="openQuiz('final_quiz')" class="mt-8 w-full bg-amber-500 text-slate-900 font-black py-4 rounded-xl shadow-md hover:bg-amber-400 text-lg"><i class="fa-solid fa-graduation-cap mr-3"></i> Take Final 50‑Item Exam</button>
+                </div>
+            </section>
+
+            <!-- Final Quiz Section -->
+            <section id="final_quiz_sec" class="content-section hidden">
+                <div class="bg-white rounded-2xl shadow-lg p-8 text-center min-h-[60vh] flex flex-col justify-center items-center">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-amber-400 mb-6"></i>
+                    <h2 class="text-4xl font-black text-slate-800 mb-4">Final 50‑Item Exam</h2>
+                    <p class="text-lg text-slate-600 mb-8">Covers all 6 sections. 75% required to pass.</p>
+                    <button onclick="openQuiz('final_quiz')" class="w-full max-w-md bg-uti-dark text-white font-black py-4 rounded-xl shadow-md hover:bg-uti text-xl">Start Final Exam</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Quiz Modal -->
+    <div id="quiz-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl p-6 md:p-8 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-red-500"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <h2 id="quiz-title" class="text-3xl font-black text-slate-800 mb-2"></h2>
+            <p class="text-slate-600 mb-6 font-medium border-b pb-4">Score ≥75% to unlock next section.</p>
+            <div id="quiz-questions-container" class="space-y-4"></div>
+            <button id="quiz-submit-btn" onclick="submitQuiz()" class="mt-8 w-full bg-uti text-white font-bold py-4 rounded-xl shadow-lg text-lg">Submit Answers</button>
+            <div id="quiz-result-container" class="hidden mt-6 p-4 rounded-xl bg-slate-100 border"></div>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            let unlockedSections = ['home'];
+            // Quiz data – 10 questions each for 6 sections (overview, risk, clinical, management, complications, nursing)
+            const quizzes = {
+                overview: {
+                    title: "Quiz 1: Definition & Significance (10 items)",
+                    next: "risk",
+                    questions: [
+                        { q: "Cystitis is defined as:", options: ["Inflammation of the urethra", "Inflammation of the urinary bladder", "Inflammation of the kidney", "Inflammation of the vagina"], ans: 1 },
+                        { q: "Asymptomatic bacteriuria occurs in approximately what percentage of pregnancies?", options: ["1%", "2–10%", "15–20%", "25–30%"], ans: 1 },
+                        { q: "What percentage of untreated asymptomatic bacteriuria progresses to pyelonephritis?", options: ["5%", "10%", "30%", "50%"], ans: 2 },
+                        { q: "Untreated cystitis in pregnancy increases the risk of:", options: ["Gestational diabetes", "Preterm labor and low birth weight", "Placenta previa", "Polyhydramnios"], ans: 1 },
+                        { q: "The recommended screening for asymptomatic bacteriuria in pregnancy is:", options: ["Monthly urine dipstick", "Urine culture at first prenatal visit", "Only if symptoms present", "Only in third trimester"], ans: 1 },
+                        { q: "Which of the following is NOT a consequence of untreated cystitis in pregnancy?", options: ["Pyelonephritis", "Preterm birth", "Macrosomia", "Low birth weight"], ans: 2 },
+                        { q: "The gold standard for diagnosis of cystitis is:", options: ["Urinalysis", "Urine culture with colony count ≥10⁵ CFU/mL", "Bladder ultrasound", "Cystoscopy"], ans: 1 },
+                        { q: "Cystitis is more common in pregnancy due to:", options: ["Increased urine output", "Urinary stasis and ureteral dilation", "Decreased bladder capacity", "Maternal diabetes"], ans: 1 },
+                        { q: "A pregnant woman with dysuria and frequency should be evaluated for:", options: ["Cystitis", "Pyelonephritis", "Vaginitis", "All of the above"], ans: 3 },
+                        { q: "The most common bacterial cause of cystitis in pregnancy is:", options: ["Group B Streptococcus", "E. coli", "Klebsiella", "Proteus"], ans: 1 }
+                    ]
+                },
+                risk: {
+                    title: "Quiz 2: Risk Factors & Pathophysiology (10 items)",
+                    next: "clinical",
+                    questions: [
+                        { q: "Which hormonal change during pregnancy contributes to urinary stasis?", options: ["Estrogen", "Progesterone", "hCG", "Prolactin"], ans: 1 },
+                        { q: "The right ureter is more prone to compression because:", options: ["The right ovary is larger", "The right ureter is longer", "The gravid uterus rotates to the right", "The left ureter has more valves"], ans: 2 },
+                        { q: "Which of the following is a risk factor for cystitis in pregnancy?", options: ["Primiparity", "Diabetes mellitus", "High socioeconomic status", "Young maternal age"], ans: 1 },
+                        { q: "Glucosuria during pregnancy predisposes to UTI because:", options: ["Glucose inhibits immune cells", "Bacteria use glucose as a nutrient", "Glucose damages bladder mucosa", "Glucose increases urine pH"], ans: 1 },
+                        { q: "A pregnant woman with a history of recurrent UTIs is at increased risk for:", options: ["Gestational diabetes", "Recurrent cystitis and pyelonephritis", "Preeclampsia", "Placenta previa"], ans: 1 },
+                        { q: "Which of the following is NOT a risk factor for cystitis in pregnancy?", options: ["Sexual activity", "Sickle cell trait", "High fluid intake", "Multiple gestation"], ans: 2 },
+                        { q: "Vesicoureteral reflux predisposes to:", options: ["Cystitis", "Pyelonephritis", "Recurrent UTIs", "All of the above"], ans: 3 },
+                        { q: "The most common pathogen causing pregnancy‑associated UTI is:", options: ["Proteus mirabilis", "Escherichia coli", "Klebsiella pneumoniae", "Enterococcus faecalis"], ans: 1 },
+                        { q: "Urinary stasis in pregnancy is caused by:", options: ["Decreased urine production", "Ureteral dilation and decreased peristalsis", "Smaller bladder capacity", "Increased glomerular filtration"], ans: 1 },
+                        { q: "A woman with sickle cell trait is at higher risk for:", options: ["Asymptomatic bacteriuria and pyelonephritis", "Gestational diabetes", "Preterm labor only", "Polyhydramnios"], ans: 0 }
+                    ]
+                },
+                clinical: {
+                    title: "Quiz 3: Clinical Manifestations & Diagnosis (10 items)",
+                    next: "management",
+                    questions: [
+                        { q: "Which symptom is characteristic of cystitis?", options: ["Flank pain", "Dysuria, frequency, urgency", "Fever and chills", "Costovertebral angle tenderness"], ans: 1 },
+                        { q: "A pregnant woman with cystitis typically does NOT have:", options: ["Hematuria", "Fever", "Suprapubic pain", "Pyuria"], ans: 1 },
+                        { q: "Urinalysis findings in cystitis include:", options: ["Leukocyte esterase positive, nitrites positive, pyuria", "Casts", "Eosinophils", "Glucose"], ans: 0 },
+                        { q: "The diagnostic threshold for urine culture in a symptomatic pregnant woman is:", options: ["≥100 CFU/mL", "≥1,000 CFU/mL", "≥10,000 CFU/mL", "≥100,000 CFU/mL"], ans: 3 },
+                        { q: "Asymptomatic bacteriuria is defined as:", options: ["Positive urine culture without symptoms", "Negative urine culture with symptoms", "Leukocyte esterase without nitrites", "Hematuria without pyuria"], ans: 0 },
+                        { q: "Which of the following would suggest pyelonephritis rather than cystitis?", options: ["Dysuria", "Frequency", "Costovertebral angle tenderness and fever", "Suprapubic pain"], ans: 2 },
+                        { q: "A clean‑catch urine specimen for culture should be obtained:", options: ["After starting antibiotics", "Before initiating antibiotics", "Only if symptoms persist", "Only at the first prenatal visit"], ans: 1 },
+                        { q: "Which dipstick finding is most specific for bacteriuria?", options: ["Leukocyte esterase", "Nitrites", "Blood", "Protein"], ans: 1 },
+                        { q: "A pregnant woman reports painful urination but has a negative urine culture. The differential may include:", options: ["Vaginitis", "Urethral syndrome", "Interstitial cystitis", "All of the above"], ans: 3 },
+                        { q: "In a pregnant woman with symptoms of cystitis, the nurse should first:", options: ["Obtain urine for culture and start empiric antibiotics", "Wait for culture results without treatment", "Admit for IV antibiotics", "Increase fluids only"], ans: 0 }
+                    ]
+                },
+                management: {
+                    title: "Quiz 4: Treatment & Management (10 items)",
+                    next: "complications",
+                    questions: [
+                        { q: "Which antibiotic is NOT recommended in the third trimester due to risk of kernicterus?", options: ["Nitrofurantoin", "Amoxicillin", "Sulfonamides", "Cephalexin"], ans: 2 },
+                        { q: "Nitrofurantoin should be avoided near term because it may cause:", options: ["Neonatal hemolysis", "Neonatal jaundice", "Tooth discoloration", "Hearing loss"], ans: 0 },
+                        { q: "The typical duration of antibiotic therapy for cystitis in pregnancy is:", options: ["1–2 days", "3–7 days", "10–14 days", "28 days"], ans: 1 },
+                        { q: "A pregnant woman with cystitis should be advised to:", options: ["Decrease fluid intake", "Increase fluid intake and void frequently", "Avoid voiding after intercourse", "Use bubble baths"], ans: 1 },
+                        { q: "After completing antibiotic treatment for cystitis, a repeat urine culture should be done:", options: ["Immediately", "1–2 weeks later", "1 month later", "Only if symptoms recur"], ans: 1 },
+                        { q: "For recurrent cystitis (>2 episodes), the nurse should anticipate:", options: ["Daily prophylactic antibiotics", "Induction of labor", "Hospitalization", "No further treatment"], ans: 0 },
+                        { q: "Which of the following is NOT a pregnancy‑safe antibiotic for UTI?", options: ["Amoxicillin", "Cephalexin", "Doxycycline", "Nitrofurantoin"], ans: 2 },
+                        { q: "A pregnant woman with cystitis who develops fever, chills, and nausea should be evaluated for:", options: ["Pyelonephritis – may require hospitalization and IV antibiotics", "Allergic reaction", "Gastroenteritis", "Preterm labor"], ans: 0 },
+                        { q: "Patient education for cystitis includes:", options: ["Wipe from back to front", "Empty bladder after intercourse", "Wear nylon underwear", "Decrease fluid intake"], ans: 1 },
+                        { q: "Fosfomycin is a pregnancy‑safe antibiotic given as:", options: ["Single oral dose", "IV infusion daily", "Weekly intramuscular injection", "Topical cream"], ans: 0 }
+                    ]
+                },
+                complications: {
+                    title: "Quiz 5: Maternal & Fetal Complications (10 items)",
+                    next: "nursing",
+                    questions: [
+                        { q: "The most serious complication of untreated cystitis in pregnancy is:", options: ["Anemia", "Pyelonephritis", "Gestational diabetes", "Postpartum hemorrhage"], ans: 1 },
+                        { q: "Pyelonephritis during pregnancy increases the risk of:", options: ["Preterm labor and sepsis", "Polyhydramnios", "Placenta previa", "Shoulder dystocia"], ans: 0 },
+                        { q: "Fetal complications of maternal UTI include:", options: ["Preterm birth, low birth weight, and neonatal sepsis", "Macrosomia", "Post‑term pregnancy", "Congenital anomalies"], ans: 0 },
+                        { q: "A pregnant woman with recurrent pyelonephritis is at risk for:", options: ["Chronic kidney disease", "Anemia", "Hypertensive disorders", "All of the above"], ans: 3 },
+                        { q: "Neonatal sepsis from maternal pyelonephritis is caused by:", options: ["Transplacental passage of bacteria", "Intrapartum exposure if bacteremic", "Breastfeeding transmission", "Contaminated formula"], ans: 1 },
+                        { q: "Untreated asymptomatic bacteriuria in pregnancy leads to pyelonephritis in approximately:", options: ["10%", "30%", "50%", "70%"], ans: 1 },
+                        { q: "Maternal sepsis from pyelonephritis can cause:", options: ["Adult respiratory distress syndrome (ARDS)", "Renal abscess", "Shock", "All of the above"], ans: 3 },
+                        { q: "Preterm labor associated with UTI is thought to be mediated by:", options: ["Endotoxins stimulating prostaglandin release", "Direct uterine infection", "Fetal distress", "Maternal fever alone"], ans: 0 },
+                        { q: "Low birth weight in infants of mothers with untreated UTI is due to:", options: ["Preterm delivery", "Intrauterine growth restriction", "Maternal malnutrition", "Polyhydramnios"], ans: 0 },
+                        { q: "A pregnant woman with cystitis who develops costovertebral angle tenderness, fever, and vomiting likely has:", options: ["Pyelonephritis – needs hospitalization", "Viral gastroenteritis", "Appendicitis", "Preterm labor"], ans: 0 }
+                    ]
+                },
+                nursing: {
+                    title: "Quiz 6: Nursing Role & Prevention (10 items)",
+                    next: "mnemonics",
+                    questions: [
+                        { q: "The nurse should instruct a pregnant woman to prevent UTIs by:", options: ["Drinking at least 2–3 L of water daily, voiding frequently, wiping front to back", "Douching after intercourse", "Using spermicidal lubricants", "Limiting fluid intake"], ans: 0 },
+                        { q: "Which statement by a pregnant woman indicates understanding of UTI prevention?", options: ["'I will drink 8 glasses of water daily and urinate after sex.'", "'I will wear tight synthetic underwear.'", "'I will avoid drinking water to reduce trips to the bathroom.'", "'I will use bubble bath every day.'"], ans: 0 },
+                        { q: "The nurse should educate that untreated asymptomatic bacteriuria:", options: ["Is harmless and needs no treatment", "Can progress to pyelonephritis and preterm labor", "Only causes maternal discomfort", "Requires no follow‑up"], ans: 1 },
+                        { q: "A pregnant woman with cystitis prescribed nitrofurantoin should be advised to:", options: ["Take with food to reduce nausea", "Take on an empty stomach", "Discontinue if symptoms resolve", "Avoid all fruits"], ans: 0 },
+                        { q: "The nurse should inform the patient that a repeat urine culture is needed:", options: ["1–2 weeks after completing antibiotics to ensure eradication", "Only if symptoms return", "At delivery", "Never"], ans: 0 },
+                        { q: "Which of the following is an appropriate nursing diagnosis for a patient with cystitis?", options: ["Acute pain related to bladder inflammation", "Deficient knowledge regarding prevention", "Risk for preterm labor", "All of the above"], ans: 3 },
+                        { q: "The nurse should recommend that the patient void:", options: ["Every 2–3 hours during the day", "Only when feeling urgency", "Before and after intercourse", "Both A and C"], ans: 3 },
+                        { q: "A pregnant woman with recurrent UTIs may be prescribed prophylactic antibiotics. The nurse should teach:", options: ["Take daily as prescribed, report any side effects", "Stop the medication if she feels well", "Only take after intercourse", "Increase the dose during pregnancy"], ans: 0 },
+                        { q: "The nurse should document all EXCEPT which regarding cystitis?", options: ["Urinalysis results, culture and sensitivity, antibiotic prescribed, patient education", "Infant's birth weight", "Follow‑up plan", "Maternal symptoms"], ans: 1 },
+                        { q: "A pregnant woman calls the clinic reporting burning on urination. The nurse should advise:", options: ["Come in for urine specimen and assessment", "Drink more water and call tomorrow", "Take over‑counter UTI medication", "Wait until next prenatal visit"], ans: 0 }
+                    ]
+                }
+            };
+            
+            // Build final 50‑item exam (10 from each of 6 sections → 60; take 8–9 each for 50)
+            let finalQuestions = [];
+            for(let sec of ['overview','risk','clinical','management','complications','nursing']) {
+                finalQuestions = finalQuestions.concat(quizzes[sec].questions.slice(0,9));
+            }
+            while(finalQuestions.length < 50) finalQuestions.push({ q: "The most common causative organism of cystitis in pregnancy is:", options: ["Staphylococcus aureus", "Escherichia coli", "Group B Streptococcus", "Klebsiella"], ans: 1 });
+            quizzes['final_quiz'] = { title: "Final 50‑Item Exam: Cystitis in Pregnancy", next: null, questions: finalQuestions.slice(0,50) };
+            
+            // Global functions
+            window.unlockedSections = unlockedSections;
+            window.quizzes = quizzes;
+            
+            window.unlockFirstSection = function() {
+                if(!unlockedSections.includes('overview')) {
+                    unlockedSections.push('overview');
+                    updateSidebarUI();
+                }
+                showSection('overview');
+            };
+            
+            window.showSection = function(id) {
+                if(!unlockedSections.includes(id) && id !== 'home') {
+                    alert("Complete the previous section quiz (≥75%) to unlock this content.");
+                    return;
+                }
+                document.querySelectorAll('.content-section').forEach(el => el.classList.add('hidden'));
+                const target = document.getElementById(id);
+                if(target) target.classList.remove('hidden');
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                const activeBtn = document.getElementById('btn-'+id);
+                if(activeBtn) activeBtn.classList.add('active');
+                if(window.innerWidth < 768) document.getElementById('sidebar')?.classList.add('hidden');
+                document.querySelector('main').scrollTop = 0;
+            };
+            
+            function updateSidebarUI() {
+                const all = ['home','overview','risk','clinical','management','complications','nursing','mnemonics','final_quiz_sec'];
+                all.forEach(sec => {
+                    const btn = document.getElementById('btn-'+sec);
+                    if(!btn) return;
+                    const lockIcon = btn.querySelector('.fa-lock'), mainIcon = btn.querySelector('.nav-icon');
+                    if(unlockedSections.includes(sec) || sec === 'home') {
+                        btn.classList.remove('locked-section');
+                        if(lockIcon) lockIcon.classList.add('hidden');
+                        if(mainIcon) mainIcon.classList.remove('hidden');
+                    } else {
+                        btn.classList.add('locked-section');
+                        if(lockIcon) lockIcon.classList.remove('hidden');
+                        if(mainIcon) mainIcon.classList.add('hidden');
+                    }
+                });
+            }
+            
+            let currentQuiz = null;
+            window.openQuiz = function(sectionId) {
+                currentQuiz = sectionId;
+                const qd = quizzes[sectionId];
+                if(!qd) return;
+                document.getElementById('quiz-title').innerText = qd.title;
+                const container = document.getElementById('quiz-questions-container');
+                container.innerHTML = '';
+                qd.questions.forEach((q, idx) => {
+                    let html = `<div class="bg-slate-50 p-4 rounded-xl border mb-4"><p class="font-bold mb-3">${idx+1}. ${q.q}</p><div class="space-y-2">`;
+                    q.options.forEach((opt, oi) => {
+                        html += `<label class="flex items-center space-x-3 p-2 rounded-lg hover:bg-white cursor-pointer"><input type="radio" name="q${idx}" value="${oi}" class="form-radio text-uti"><span>${opt}</span></label>`;
+                    });
+                    html += `</div><div class="feedback-${idx} text-sm mt-2 hidden"></div></div>`;
+                    container.innerHTML += html;
+                });
+                document.getElementById('quiz-submit-btn').classList.remove('hidden');
+                document.getElementById('quiz-result-container').classList.add('hidden');
+                document.getElementById('quiz-modal').classList.remove('hidden');
+            };
+            
+            window.closeQuiz = function() { document.getElementById('quiz-modal').classList.add('hidden'); };
+            
+            window.submitQuiz = function() {
+                const qd = quizzes[currentQuiz];
+                if(!qd) return;
+                let score = 0;
+                for(let i = 0; i < qd.questions.length; i++) {
+                    const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                    const isCorrect = selected && parseInt(selected.value) === qd.questions[i].ans;
+                    if(isCorrect) score++;
+                    const fbDiv = document.querySelector(`.feedback-${i}`);
+                    if(fbDiv) {
+                        fbDiv.classList.remove('hidden');
+                        const correctAns = qd.questions[i].options[qd.questions[i].ans];
+                        if(isCorrect) {
+                            fbDiv.innerHTML = `<span class="text-green-700"><i class="fa-regular fa-circle-check"></i> Correct!</span>`;
+                            fbDiv.parentElement?.classList.add('quiz-feedback-correct');
+                            fbDiv.parentElement?.classList.remove('quiz-feedback-wrong');
+                        } else {
+                            const selectedText = selected ? qd.questions[i].options[parseInt(selected.value)] : "No answer";
+                            fbDiv.innerHTML = `<span class="text-red-700"><i class="fa-regular fa-circle-xmark"></i> Incorrect. Correct: ${correctAns}. Your answer: ${selectedText}</span>`;
+                            fbDiv.parentElement?.classList.add('quiz-feedback-wrong');
+                            fbDiv.parentElement?.classList.remove('quiz-feedback-correct');
+                        }
+                    }
+                }
+                const percent = (score / qd.questions.length) * 100;
+                const resultDiv = document.getElementById('quiz-result-container');
+                const btn = document.getElementById('quiz-submit-btn');
+                btn.classList.add('hidden');
+                resultDiv.classList.remove('hidden');
+                if(percent >= 75) {
+                    if(currentQuiz === 'final_quiz') {
+                        resultDiv.innerHTML = `<div class="text-amber-500 text-6xl text-center">🏆</div><h3 class="text-2xl font-black text-center">Mastery Achieved!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><p class="text-center text-green-700">You have mastered Cystitis in pregnancy based on Adele Pillitteri.</p><button onclick="closeQuiz()" class="mt-4 w-full bg-uti text-white py-2 rounded-lg">Close</button>`;
+                        return;
+                    }
+                    if(qd.next && !unlockedSections.includes(qd.next)) {
+                        unlockedSections.push(qd.next);
+                        if(qd.next === 'mnemonics') unlockedSections.push('final_quiz_sec');
+                        updateSidebarUI();
+                    }
+                    resultDiv.innerHTML = `<div class="text-green-600 text-5xl text-center">✓</div><h3 class="text-2xl font-black text-center">Passed!</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%)</p><button onclick="closeQuiz(); showSection('${qd.next}')" class="mt-4 w-full bg-green-600 text-white py-2 rounded-lg">Unlock Next Section</button>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="text-red-500 text-5xl text-center">✗</div><h3 class="text-2xl font-black text-center">Failed</h3><p class="text-center">Score ${score}/${qd.questions.length} (${percent}%). Need 75%.</p><button onclick="openQuiz('${currentQuiz}')" class="mt-4 w-full bg-slate-600 text-white py-2 rounded-lg">Try Again</button>`;
+                }
+            };
+            
+            window.toggleRecallMode = function() {
+                const active = !document.body.classList.contains('recall-mode');
+                const toggle = document.getElementById('recall-toggle'), knob = document.getElementById('recall-knob');
+                if(active) {
+                    document.body.classList.add('recall-mode');
+                    toggle.classList.add('bg-uti');
+                    knob.classList.add('translate-x-6');
+                } else {
+                    document.body.classList.remove('recall-mode');
+                    toggle.classList.remove('bg-uti');
+                    knob.classList.remove('translate-x-6');
+                }
+            };
+            
+            window.toggleMobileMenu = function() {
+                const s = document.getElementById('sidebar');
+                if(s.classList.contains('hidden')) s.classList.remove('hidden');
+                else s.classList.add('hidden');
+            };
+            
+            document.addEventListener('DOMContentLoaded', () => {
+                updateSidebarUI();
+                document.querySelectorAll('.reveal-text').forEach(el => {
+                    el.addEventListener('click', function() {
+                        if(document.body.classList.contains('recall-mode')) this.classList.toggle('revealed');
+                    });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
